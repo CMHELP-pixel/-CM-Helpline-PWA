@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8">
+<title>CM Helpline Departmental Reply Generator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#172554">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2fb;color:#26334a;font-family:'Segoe UI','Nirmala UI',Mangal,Arial,sans-serif;font-size:14px;-webkit-tap-highlight-color:transparent}
+.header{background:#172554;background-image:linear-gradient(120deg,#172554,#4338ca 58%,#6d28d9);color:#fff;padding:23px 28px 19px;border-bottom:4px solid #a5b4fc}
+.brand{font-size:23px;font-weight:bold;letter-spacing:.5px}
+.sub{font-size:12px;color:#dbeafe;margin-top:5px;letter-spacing:1px}
+.dev{margin-top:15px;display:inline-block;background:#fef3c7;color:#78350f;border:2px solid #fbbf24;border-radius:8px;padding:8px 17px;font-size:19px;font-weight:bold;letter-spacing:.7px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.wrap{padding:18px 22px 26px;max-width:1400px;margin:auto}
+.panel{background:#fff;border:1px solid #dbe3f0;border-radius:11px;margin-bottom:15px;box-shadow:0 3px 12px rgba(31,41,55,.06);overflow:hidden}
+.panelhead{padding:11px 16px;background:#f5f7ff;border-bottom:1px solid #e1e7f2;color:#273c79;font-size:16px;font-weight:bold}
+.panelbody{padding:15px 17px}
+.grid{width:100%;border-collapse:separate;border-spacing:10px 7px;margin:-7px -10px}
+.grid td{vertical-align:top;width:50%}
+label{display:block;font-weight:bold;color:#34435e;margin-bottom:6px}
+input[type=text],textarea,select{width:100%;padding:9px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#1f2937;font-family:'Segoe UI','Nirmala UI',Mangal,Arial,sans-serif;font-size:14px;-webkit-tap-highlight-color:transparent}
+input[type=text]:focus,textarea:focus,select:focus{border-color:#6366f1;outline:none;background:#fcfcff}
+textarea{resize:vertical;min-height:58px}
+.inline{display:inline-block;margin:4px 18px 4px 0}
+.inline label{display:inline;font-weight:normal;margin-left:5px}
+input[type=radio]{vertical-align:middle}
+.hint{font-size:11px;color:#64748b;margin-top:4px}
+.hidden{display:none}
+.amountbox{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:7px;padding:10px;margin-top:9px}
+.replyarea{min-height:220px;line-height:1.8;font-family:Mangal,'Nirmala UI',sans-serif;font-size:15px;background:#fffef7;border-color:#f5d78e}
+.actions{text-align:center;padding:15px 0 4px}
+.btn{border:0;border-radius:7px;padding:12px 34px;font-size:15px;font-weight:bold;cursor:pointer;margin:0 8px;min-width:145px}
+.copy{background:#166534;color:#fff}
+.clear{background:#b91c1c;color:#fff}
+.btn:hover{opacity:.9}
+.footer{text-align:center;color:#64748b;font-size:11px;padding:12px}
+.note{font-size:12px;color:#64748b}
+
+/* PWA / mobile layout */
+html{min-height:100%;background:#eef2fb}
+body{min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,select,input,textarea{font-size:16px}
+.header{padding:18px 16px 16px}
+.brand{font-size:clamp(17px,4vw,23px);line-height:1.3}
+.dev{font-size:15px;padding:7px 12px}
+.wrap{padding:12px;max-width:1000px}
+.panel{border-radius:12px}
+.panelbody{padding:13px}
+.grid{border-spacing:6px 7px}
+.grid td{width:50%}
+.actions{display:flex;gap:10px;position:sticky;bottom:0;background:rgba(238,242,251,.96);padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:5}
+.btn{flex:1;min-width:0;margin:0;padding:14px 10px;min-height:48px}
+input[type=text],textarea,select{min-height:44px}
+textarea{width:100%}
+.replyarea{min-height:260px}
+@media(max-width:640px){
+ .header{padding:16px 13px 14px}
+ .sub{font-size:10px;line-height:1.5}
+ .dev{font-size:13px;margin-top:10px}
+ .wrap{padding:10px}
+ .panelhead{font-size:14px;padding:11px 12px}
+ .panelbody{padding:11px}
+ .grid{display:block;width:100%;margin:0;border-spacing:0}
+ .grid tr{display:flex;flex-direction:column;gap:10px}
+ .grid td{display:block;width:100%;padding:0}
+ .inline{margin:6px 12px 6px 0}
+ .amountbox{padding:9px}
+ .replyarea{min-height:300px}
+}
+
+
+/* Simple access-code screen */
+#accessGate{position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#172554,#4338ca 60%,#6d28d9);display:flex;align-items:center;justify-content:center;padding:20px}
+.lockcard{width:100%;max-width:380px;background:#fff;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.28)}
+.lockicon{font-size:38px;margin-bottom:10px}
+.locktitle{font-size:21px;font-weight:800;color:#172554}
+.locksub{font-size:13px;color:#64748b;margin:7px 0 20px}
+#accessCode{width:100%;text-align:center;letter-spacing:12px;font-size:27px;font-weight:800;padding:13px;border:2px solid #c7d2fe;border-radius:10px;min-height:55px}
+#unlockBtn{width:100%;border:0;border-radius:10px;padding:14px;background:#172554;color:#fff;font-size:16px;font-weight:700;margin-top:14px;cursor:pointer}
+#lockError{min-height:20px;color:#b91c1c;font-size:13px;margin-top:9px}
+.lockbrand{font-size:12px;color:#64748b;margin-top:20px;letter-spacing:1px}
+
+</style>
+<script language="javascript">
+function el(id){return document.getElementById(id);}
+function val(id){return el(id)?el(id).value:'';}
+function checked(name){var a=document.getElementsByName(name);for(var i=0;i<a.length;i++){if(a[i].checked)return a[i].value;}return '';}
+function setVisible(id,show){el(id).style.display=show?'block':'none';}
+function todayStamp(){var d=new Date();var dd=('0'+d.getDate()).slice(-2);var mm=('0'+(d.getMonth()+1)).slice(-2);var yy=('0'+(d.getFullYear()%100)).slice(-2);return dd+'/'+mm+'/'+yy;}
+function formatDateField(obj){
+ var s=obj.value.replace(/[^0-9]/g,'');
+ if(s.length>6)s=s.substring(0,6);
+ if(s.length>=5)obj.value=s.substring(0,2)+'/'+s.substring(2,4)+'/'+s.substring(4);
+ else if(s.length>=3)obj.value=s.substring(0,2)+'/'+s.substring(2);
+ else obj.value=s;
+}
+function wireDate(id){var x=el(id);x.onkeyup=function(){var p=x.value.length;formatDateField(x);if(x.value.length>p)x.setSelectionRange?x.setSelectionRange(x.value.length,x.value.length):null;};}
+function toggleSections(){
+ var typ=checked('schemeType'), js=checked('jsyStatus');
+ setVisible('jsyAmountBox',typ==='JSY');setVisible('ttAmountBox',typ==='TT');
+ setVisible('jsyBudgetBox',typ==='JSY' && js==='notdone');
+ var psy=checked('psyStatus');setVisible('psyPaidBox',psy==='done');setVisible('anmolBox',psy==='notdone');setVisible('psyNABox',psy==='na');
+ var reason=val('anmolStatus');setVisible('otherReasonBox',reason==='Other');
+}
+function money(){return val('jsyAmount');}
+function syncAmounts(source){
+ if(source==='jsy'){
+  el('psyAmount').value=(val('jsyAmount')==='1400'?'10600':'11000');
+ }else if(source==='psy'){
+  el('jsyAmount').value=(val('psyAmount')==='10600'?'1400':'1000');
+ }
+ buildReply();
+}
+function nameText(){var s=val('nameDetails').replace(/^\s+|\s+$/g,'');return s;}
+function addIf(a,s){if(s)a.push(s);}
+function schemeReply(a){
+ var type=checked('schemeType'), status=checked('jsyStatus');
+ if(type && status){
+  var scheme=type==='JSY'?'जननी सुरक्षा योजना':'टीटी प्रोत्साहन राशि';
+  if(status==='done'){
+   var amt=type==='JSY'?val('jsyAmount'):'3000';
+   var dt=val('jsyDate');
+   addIf(a,scheme+' अंतर्गत राशि '+amt+'/- का भुगतान '+(dt?'दिनांक '+dt+' को ':'')+'SNA पोर्टल के माध्यम से कर दिया गया है।');
+  }else{
+   if(type==='JSY'){
+    var budget=val('jsyBudgetStatus');
+    if(budget==='yes'){
+     addIf(a,'जननी सुरक्षा योजना अंतर्गत हितग्राही की देय राशि '+val('jsyAmount')+'/- है, जिसका भुगतान SNA पोर्टल के माध्‍यम से प्रक्रियाधीन है।');
+    }else if(budget==='no'){
+     addIf(a,'जननी सुरक्षा योजना अंतर्गत हितग्राही की देय राशि '+val('jsyAmount')+'/- है। वर्तमान में SNA पोर्टल पर बजट उपलब्ध नहीं है। बजट उपलब्ध होने पर भुगतान की कार्यवाही नियमानुसार की जाएगी।');
+    }
+   }else{
+    addIf(a,'TT प्रोत्साहन राशि का भुगतान वर्तमान में प्रक्रिया में है।');
+   }
+  }
+ }
+}
+function psyReply(a){
+ var st=checked('psyStatus');
+ if(st==='done'){
+  var amount=val('psyAmount'),date=val('psyDate'),acc=val('accountNo');
+  var s='प्रसूति सुरक्षा योजना अंतर्गत राशि '+amount+'/- का भुगतान';
+  if(date)s+=' दिनांक '+date+' को';
+  if(acc)s+=' बैंक खाता क्रमांक '+acc+' में';
+  s+=' कर दिया गया है।';addIf(a,s);
+ }else if(st==='notdone'){
+  var r=val('anmolStatus'),extra=val('otherReason');
+  var map={
+   'Not-Eligible - (Reason : Child Count More than or equal to 2)':'अनमोल पोर्टल पर दर्ज जानकारी के अनुसार पात्रता की शर्तों के अंतर्गत दो या दो से अधिक बच्चों की संख्या होने के कारण हितग्राही प्रसूति सुरक्षा योजना के लिए पात्र नहीं हैं।',
+   'Not-Eligible - (Reason : Not Shramik)':'अनमोल पोर्टल पर हितग्राही का श्रमिक पंजीयन उपलब्ध नहीं होने के कारण प्रसूति सुरक्षा योजना का लाभ देय नहीं है।',
+   'Not-Eligible - (Reason : Shramik Verify Nahi Hai)':'हितग्राही का श्रमिक सत्यापन पूर्ण नहीं होने के कारण प्रसूति सुरक्षा योजना का प्रकरण पात्रता हेतु लंबित है।',
+   'Not-Eligible - (Reason : By Labour Room Register)':'लेबर रूम रजिस्टर में उपलब्ध अभिलेखों के अनुसार हितग्राही प्रसूति सुरक्षा योजना की पात्रता में नहीं आती हैं।',
+   'Not-Eligible - (Reason : Age is below 18)':'हितग्राही की आयु 18 वर्ष से कम होने के कारण प्रसूति सुरक्षा योजना की निर्धारित पात्रता पूर्ण नहीं होती है।',
+   'Not-Eligible - (Reason : Shramik date is not before Delivery Date)':'श्रमिक पंजीयन की दिनांक प्रसव दिनांक से पूर्व की नहीं होने के कारण हितग्राही प्रसूति सुरक्षा योजना के लिए पात्र नहीं हैं।',
+   'Wrong child edit - more child already delivered':'अनमोल पोर्टल पर बच्चों की संख्या संबंधी विवरण में संशोधन/सत्यापन अपेक्षित है। उपलब्ध रिकॉर्ड के अनुसार पूर्व में अधिक बच्चों का प्रसव दर्ज है, इसलिए प्रसूति सुरक्षा योजना का प्रकरण जांचाधीन है।',
+   'Previous abortion/delivery not updated':'अनमोल पोर्टल पर पूर्व गर्भपात/प्रसव संबंधी जानकारी अद्यतन नहीं होने के कारण प्रसूति सुरक्षा योजना का प्रकरण सत्यापन हेतु लंबित है।',
+   'NOT ELIGIBLE FOR EKYC&DBT ARE NOT ENABLED':'हितग्राही की ई-केवाईसी एवं डीबीटी सुविधा सक्रिय नहीं होने के कारण प्रसूति सुरक्षा योजना की राशि का भुगतान नहीं हो पा रहा है। आवश्यक प्रक्रिया पूर्ण होने के उपरांत नियमानुसार कार्यवाही की जाएगी।',
+   'CALCULATION IN PROGRESS':'प्रसूति सुरक्षा योजना अंतर्गत हितग्राही की पात्रता एवं देय राशि की गणना अनमोल पोर्टल पर प्रक्रियाधीन है। गणना पूर्ण होने के उपरांत नियमानुसार आगे की कार्यवाही की जाएगी।',
+   'IN PROGRESS':'प्रसूति सुरक्षा योजना अंतर्गत हितग्राही का प्रकरण अनमोल पोर्टल पर प्रक्रियाधीन है। प्रक्रिया पूर्ण होने के उपरांत नियमानुसार भुगतान संबंधी कार्यवाही की जाएगी।',
+   'Not eligile no. of alive child is zero':'अनमोल पोर्टल पर दर्ज जानकारी के अनुसार जीवित बच्चों की संख्या शून्य होने के कारण हितग्राही प्रसूति सुरक्षा योजना के लिए पात्र नहीं हैं।',
+   'not eligible becasue invalid aadhar':'हितग्राही का आधार विवरण अमान्य होने के कारण प्रसूति सुरक्षा योजना के अंतर्गत पात्रता/भुगतान की प्रक्रिया पूर्ण नहीं हो पा रही है। आधार विवरण में आवश्यक सुधार के उपरांत नियमानुसार कार्यवाही की जा सकेगी।',
+   'evitt pending: आज दिनांक तक ई-वित्‍त पर बनने नहीं आया':'प्रसूति सुरक्षा योजना अंतर्गत हितग्राही का प्रकरण आज दिनांक तक ई-वित्त पोर्टल पर जनरेट नहीं हुआ है। ई-वित्त पोर्टल पर प्रकरण उपलब्ध होने के उपरांत नियमानुसार आगे की कार्यवाही की जाएगी।'
+  };
+  var psyAmountText='प्रसूति सुरक्षा योजना अंतर्गत प्रकरण में निर्धारित राशि '+val('psyAmount')+'/- है। ';
+  if(r==='Other')addIf(a,psyAmountText+(extra?'अनमोल पोर्टल पर स्थिति '+extra+' दर्ज है।':'प्रकरण अनमोल पोर्टल पर प्रक्रियाधीन है।'));
+  else if(map[r])addIf(a,psyAmountText+map[r]);
+ }else if(st==='na'){
+  addIf(a,val('psyNAReason')||'प्रसूति सुरक्षा योजना का लाभ नियमानुसार देय नहीं है।');
+ }
+}
+function contactReply(){
+ var s=val('contactStatus'),d=val('callDateTime').split(' ')[0];
+ var start='उक्त संबंध में सी०एम० हेल्पलाइन नोडल अधिकारी एल 1 द्वारा ';
+ if(s==='informed')return start+'शिकायतकर्ता को दूरभाष पर दिनांक '+d+' को जानकारी से अवगत करा दिया गया है।';
+ if(s==='incoming')return start+'दिनांक '+d+' को शिकायतकर्ता से दूरभाष पर संपर्क करने का प्रयास किया गया, परंतु इनकमिंग सेवा बंद होने के कारण संपर्क नहीं हो सका।';
+ if(s==='notanswered')return start+'दिनांक '+d+' को बार-बार दूरभाष पर संपर्क करने का प्रयास किया गया, परंतु शिकायतकर्ता द्वारा कॉल रिसीव नहीं किया गया।';
+ if(s==='switched')return start+'दिनांक '+d+' को शिकायतकर्ता से दूरभाष पर संपर्क करने का प्रयास किया गया, परंतु मोबाइल फोन बंद पाया गया।';
+ return '';
+}
+function buildReply(){
+ toggleSections();
+ var a=[],n=nameText();
+ if(n)addIf(a,'जननी सुरक्षा योजना शाखा से प्राप्‍त जानकारी के आधार पर हितग्राही का नाम '+n+'।');
+ schemeReply(a);psyReply(a);
+ var sm=val('womanSamagra'),sp=val('husbandSamagra');
+ if(sm||sp){var z='समग्र आईडी';if(sm)z+=' (महिला): '+sm;if(sp)z+=(sm?', ':'')+'(पति): '+sp;addIf(a,z+'।');}
+ var c=contactReply();addIf(a,c);
+ el('reply').value=a.join('\r\n\r\n');
+}
+
+function unlockApp(){
+ var entered=el('accessCode').value;
+ if(entered==='1381'){
+  el('accessGate').style.display='none';
+  el('accessCode').value='';
+ }else{
+  el('lockError').textContent='गलत कोड! कृपया सही 4 अंकों का कोड डालें।';
+  el('accessCode').value='';
+  el('accessCode').focus();
+ }
+}
+
+function init(){
+ el('accessCode').addEventListener('keydown',function(e){if(e.key==='Enter')unlockApp();});
+ el('callDateTime').value=todayStamp();
+ wireDate('jsyDate');wireDate('psyDate');
+ var fields=document.getElementsByTagName('input');
+ for(var i=0;i<fields.length;i++){if(fields[i].type==='text')fields[i].onchange=buildReply;}
+ var sels=document.getElementsByTagName('select');
+ for(var j=0;j<sels.length;j++)sels[j].onchange=buildReply;
+ var tas=document.getElementsByTagName('textarea');
+ for(var k=0;k<tas.length;k++){if(tas[k].id!=='reply')tas[k].onkeyup=buildReply;}
+ var radios=document.getElementsByTagName('input');
+ for(var q=0;q<radios.length;q++){if(radios[q].type==='radio')radios[q].onclick=buildReply;}
+ buildReply();
+}
+function copyReply(){
+ var t=el('reply');t.focus();t.select();
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(t.value).then(function(){alert('Reply copied');}).catch(function(){document.execCommand('copy');});
+ }else{
+  document.execCommand('copy');alert('Reply copied');
+ }
+}
+function clearAll(){
+ var inputs=document.getElementsByTagName('input');
+ for(var i=0;i<inputs.length;i++){if(inputs[i].type==='text')inputs[i].value='';else if(inputs[i].type==='radio')inputs[i].checked=false;}
+ var sels=document.getElementsByTagName('select');for(var j=0;j<sels.length;j++)sels[j].selectedIndex=0;
+ var tas=document.getElementsByTagName('textarea');for(var k=0;k<tas.length;k++)tas[k].value='';
+ el('callDateTime').value=todayStamp();toggleSections();buildReply();
+ window.scrollTo(0,0);
+ el('nameDetails').focus();
+}
+</script>
+</head>
+<body onload="init()">
+
+<div id="accessGate">
+ <div class="lockcard">
+  <div class="lockicon">🔒</div>
+  <div class="locktitle">CM HELPLINE</div>
+  <div class="locksub">Departmental Reply Generator<br>Access Code डालकर आगे बढ़ें</div>
+  <input id="accessCode" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" aria-label="Access code">
+  <button id="unlockBtn" type="button" onclick="unlockApp()">UNLOCK / OPEN APP</button>
+  <div id="lockError" role="alert"></div>
+  <div class="lockbrand">JSY • TT • PSY REPLY GENERATOR</div>
+ </div>
+</div>
+
+<div class="header">
+ <div class="brand">CM HELPLINE DEPARTMENTAL REPLY GENERATOR</div>
+ <div class="sub">JSY &nbsp;|&nbsp; TT &nbsp;|&nbsp; PSY &nbsp; • &nbsp; OFFLINE DESKTOP APPLICATION</div>
+ <div class="dev">DEVELOPED BY &nbsp; ★ JATIN NAMDEV ★</div>
+</div>
+<div class="wrap">
+ <div class="panel">
+  <div class="panelhead">01 &nbsp; हितग्राही का विवरण</div>
+  <div class="panelbody">
+   <label>हितग्राही का नाम एवं पति का नाम</label>
+   <textarea id="nameDetails" placeholder="हितग्राही का नाम एवं पति का नाम यहाँ Paste करें" onkeyup="buildReply()"></textarea>
+   <div class="hint">नाम के साथ पति का नाम उपलब्ध न हो तो केवल हितग्राही का नाम लिखें।</div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panelhead">02 &nbsp; जननी सुरक्षा योजना / TT</div>
+  <div class="panelbody">
+   <label>योजना चुनें</label>
+   <div class="inline"><input type="radio" name="schemeType" value="JSY" id="typeJSY"><label for="typeJSY">JSY</label></div>
+   <div class="inline"><input type="radio" name="schemeType" value="TT" id="typeTT"><label for="typeTT">TT</label></div>
+   <div id="jsyAmountBox" class="amountbox hidden">
+    <label>JSY राशि</label>
+    <select id="jsyAmount" onchange="syncAmounts('jsy')"><option value="1400">₹1400/-</option><option value="1000">₹1000/-</option></select>
+   </div>
+   <div id="ttAmountBox" class="amountbox hidden"><label>TT राशि</label><strong>₹3000/-</strong></div>
+   <div style="margin-top:12px"><label>Payment Status</label>
+    <div class="inline"><input type="radio" name="jsyStatus" value="done" id="jsyDone"><label for="jsyDone">Payment Done</label></div>
+    <div class="inline"><input type="radio" name="jsyStatus" value="notdone" id="jsyNotDone"><label for="jsyNotDone">Payment Not Done</label></div>
+   </div>
+   <div class="amountbox"><label>Payment Date (Done होने पर)</label><input type="text" id="jsyDate" placeholder="DD/MM/YY" maxlength="10"></div>
+   <div id="jsyBudgetBox" class="amountbox hidden">
+    <label>JSY Payment Not Done – Budget Status</label>
+    <select id="jsyBudgetStatus">
+     <option value="">-- बजट की स्थिति चुनें --</option>
+     <option value="yes">बजट है</option>
+     <option value="no">बजट नहीं है</option>
+    </select>
+   </div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panelhead">03 &nbsp; प्रसूति सुरक्षा योजना (PSY)</div>
+  <div class="panelbody">
+   <label>Payment Status</label>
+   <div class="inline"><input type="radio" name="psyStatus" value="done" id="psyDone"><label for="psyDone">Payment Done</label></div>
+   <div class="inline"><input type="radio" name="psyStatus" value="notdone" id="psyNotDone"><label for="psyNotDone">Payment Not Done</label></div>
+   <div class="inline"><input type="radio" name="psyStatus" value="na" id="psyNA"><label for="psyNA">Not Applicable</label></div>
+   <div id="psyPaidBox" class="amountbox hidden">
+    <table class="grid"><tr><td><label>PSY Amount</label><select id="psyAmount" onchange="syncAmounts('psy')"><option value="10600">₹10600/-</option><option value="11000">₹11000/-</option></select></td><td><label>Payment Date</label><input type="text" id="psyDate" placeholder="DD/MM/YY" maxlength="10"></td></tr><tr><td colspan="2"><label>Account Number</label><input type="text" id="accountNo" placeholder="बैंक खाता क्रमांक"></td></tr></table>
+   </div>
+   <div id="anmolBox" class="amountbox hidden">
+    <label>Anmol Status</label>
+    <select id="anmolStatus">
+     <option value="">-- Anmol Status चुनें --</option>
+     <option>Not-Eligible - (Reason : Child Count More than or equal to 2)</option>
+     <option>Not-Eligible - (Reason : Not Shramik)</option>
+     <option>Not-Eligible - (Reason : Shramik Verify Nahi Hai)</option>
+     <option>Not-Eligible - (Reason : By Labour Room Register)</option>
+     <option>Not-Eligible - (Reason : Age is below 18)</option>
+     <option>Not-Eligible - (Reason : Shramik date is not before Delivery Date)</option>
+     <option>Wrong child edit - more child already delivered</option>
+     <option>Previous abortion/delivery not updated</option>
+     <option>NOT ELIGIBLE FOR EKYC&amp;DBT ARE NOT ENABLED</option>
+     <option>CALCULATION IN PROGRESS</option>
+     <option>IN PROGRESS</option>
+     <option>Not eligile no. of alive child is zero</option>
+     <option>not eligible becasue invalid aadhar</option>
+     <option>evitt pending: आज दिनांक तक ई-वित्‍त पर बनने नहीं आया</option>
+     <option>Other</option>
+    </select>
+    <div id="otherReasonBox" class="hidden" style="margin-top:9px"><label>Other Reason</label><textarea id="otherReason" placeholder="अपना कारण लिखें"></textarea></div>
+   </div>
+   <div id="psyNABox" class="amountbox hidden"><label>Not Applicable Reason</label><textarea id="psyNAReason" placeholder="लागू न होने का कारण लिखें"></textarea></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panelhead">04 &nbsp; शिकायतकर्ता से संपर्क</div>
+  <div class="panelbody">
+   <table class="grid"><tr><td><label>संपर्क की स्थिति</label>
+    <select id="contactStatus">
+     <option value="informed">शिकायतकर्ता को जानकारी से अवगत करा दिया गया</option>
+     <option value="incoming">इनकमिंग सेवा बंद</option>
+     <option value="notanswered">बार-बार कॉल करने पर रिसीव नहीं किया</option>
+     <option value="switched">मोबाइल फोन बंद</option>
+    </select>
+   </td><td><label>कॉल / अवगत कराने की दिनांक</label><input type="text" id="callDateTime" placeholder="DD/MM/YY"></td></tr></table>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panelhead">05 &nbsp; समग्र आईडी</div>
+  <div class="panelbody">
+   <table class="grid"><tr><td><label>महिला की समग्र आईडी</label><input type="text" id="womanSamagra"></td><td><label>पति की समग्र आईडी</label><input type="text" id="husbandSamagra"></td></tr></table>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="panelhead">06 &nbsp; Generated Reply — यहाँ Reply Edit भी कर सकते हैं</div>
+  <div class="panelbody">
+   <textarea id="reply" class="replyarea" placeholder="आपकी जानकारी के अनुसार Reply यहाँ अपने-आप तैयार होगा। आप इसे Edit भी कर सकते हैं।"></textarea>
+   <div class="hint">Input में बदलाव करने पर Reply फिर से तैयार होगा। Generated Reply को सीधे इस बॉक्स में Edit किया जा सकता है।</div>
+  </div>
+ </div>
+ <div class="actions">
+  <button class="btn copy" onclick="copyReply()">COPY</button>
+  <button class="btn clear" onclick="clearAll()">CLEAR</button>
+ </div>
+ <div class="footer">CM HELPLINE DEPARTMENTAL REPLY GENERATOR &nbsp; | &nbsp; <b>JATIN NAMDEV</b></div>
+</div>
+<script>
+if ('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) {
+ window.addEventListener('load', function(){ navigator.serviceWorker.register('./service-worker.js').catch(function(err){console.log('Offline setup:',err);}); });
+}
+</script>
+</body>
+</html>
